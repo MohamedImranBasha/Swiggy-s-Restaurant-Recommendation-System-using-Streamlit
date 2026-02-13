@@ -1,6 +1,6 @@
 # 🍽️ Swiggy's Restaurant Recommendation System
 
-A personalized restaurant recommendation system built with Python and Streamlit that leverages machine learning to suggest restaurants based on user preferences.
+A personalized restaurant recommendation system built with Python and Streamlit that leverages machine learning to suggest restaurants based on user preferences. It processes a large Swiggy dataset, performs data cleaning, encoding, dimensionality reduction (PCA), clustering (KMeans), and enables intelligent, real-time recommendations through a sleek web UI. Users can filter restaurants based on city, cuisine, rating, reviews, cost, and distance metric (Euclidean/Cosine).
 
 ## 🚀 Features
 
@@ -34,23 +34,7 @@ pip install -r requirements.txt
 ```bash
 streamlit run swiggy.py
 ```
-## 📂 Directory Structure
-```bash
-📆swiggy-recommendation
- ├️ 📆models
- │  ├️ city_encoder.pkl
- │  ├️ cuisine_encoder.pkl
- │  ├️ scaler.pkl
- │  ├️ pca_model.pkl
- │  └️ kmeans_model.pkl
- ├️ 📆data
- │  ├️ cleaned_data.csv
- │  ├️ pca_encoded_data.csv
- │  └️ pca_input_columns.pkl
- ├️ swiggy.py
- ├️ README.md
- └️ requirements.txt
-```
+
 ## 📂 Project Structure
 ```
 swiggy-recommendation/
@@ -68,6 +52,38 @@ swiggy-recommendation/
 ├── requirements.txt               # Python dependencies
 └── README.md                      # Project documentation
 ```
+
+## 🧠 Problem Statement
+Build an intelligent recommendation system that suggests restaurants based on user preferences like:
+
+City
+Cuisine
+Rating
+Rating Count
+Cost
+The system must:
+Be fast and scalable using clustering
+Have an interactive Streamlit front-end
+Allow distance-based filtering (Euclidean or Cosine)
+
+## 📂 Dataset Overview
+       ## File                                        ## Description 
+swiggy.csv	                                   Raw dataset
+cleaned_data.csv	                             Cleaned dataset with necessary columns
+encoded_data.csv	                             One-hot encoded & scaled version
+pca_encoded_data.csv	                         PCA-reduced features
+city_columns.csv, cuisine_columns.csv	        Encoded column references
+.pkl files	                                   Encoders, PCA, Scaler, and KMeans models
+
+## 🔍 Columns Explained
+id: Unique restaurant ID
+name: Restaurant name
+city: Restaurant location
+rating: Average user rating (cleaned from "--")
+rating_count: Number of user ratings (e.g. "1.2K" → 1200)
+cost: Average cost for two (₹ removed)
+cuisine: Multi-cuisine information
+Dropped: lic_no, link, address, menu
 
 ## 🎯 How It Works
 
@@ -97,6 +113,7 @@ Filtering (City + Cuisine) → Distance Ranking → Top 10 Results
 
 - **Home Page**: 
   - Welcome screen with app overview
+
 - **Recommendations Page**: 
   - Dynamic sidebar filters
   - Colored restaurant cards
@@ -121,13 +138,10 @@ Filtering (City + Cuisine) → Distance Ranking → Top 10 Results
 
 Contributions welcome! Please open an issue or submit a pull request.
 
-## 📝 License
-
-This project is open source and available under the MIT License.
-
 ## 👨‍💻 Author
 
-**Your Name**  
+**MohamedImranBasha**  
 [GitHub](https://github.com/MohamedImranBasha) | [LinkedIn](https://www.linkedin.com/in/imran-adam-950b34a1/)
+
 
 ---
